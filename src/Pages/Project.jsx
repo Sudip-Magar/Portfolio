@@ -9,7 +9,7 @@ function Project() {
       <div className="container-page">
         <SectionHeading eyebrow="Portfolio" title="Selected projects" description="A few websites I've designed and built. Visit them and let me know what you think." />
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
           {projects.map((item) => (
             <article key={item.title} className="card group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-white/15">
               <a href={item.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
