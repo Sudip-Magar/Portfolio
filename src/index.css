@@ -1,3 +1,60 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces, darkest to lightest */
+  --color-ink-950: #0a0c10;
+  --color-ink-900: #11141a;
+  --color-ink-850: #161a22;
+  --color-ink-800: #1d222c;
+  --color-ink-700: #2a303c;
+
+  /* Brand accent (kept from the original design) */
+  --color-accent: #ff014f;
+  --color-accent-soft: #ff4d7e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-zinc-300 antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  /* Leave room for the sticky navbar when jumping to a section. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility card {
+  @apply rounded-2xl border border-white/[0.06] bg-ink-900;
+}

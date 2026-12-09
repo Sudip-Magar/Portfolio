@@ -1,22 +1,112 @@
-import React from 'react'
-import img1 from '../assets/Img/img1.jpg'
-import {useTypewriter,Cursor} from 'react-simple-typewriter'
-import { Link } from 'react-scroll';
+import { useTypewriter, Cursor } from 'react-simple-typewriter'
+import photo from '../assets/Img/profile.webp'
+import { profile, socials, techStack } from '../data'
 
 function Home() {
-    const [text]=useTypewriter({
-        words:['Front-End Developer.'],
-        loop:{}
-    });
+  const [text] = useTypewriter({ words: profile.roles, loop: 0, typeSpeed: 70, deleteSpeed: 40 })
+
   return (
-    <div id='Home' className='bg-bg1 w-full px-5'>
-      <div className='text-center pt-20'>
-        <img className='w-logo rounded-full inline-block bg-gradient-to-r from-violet-800 to-pink-500 p-2' src={img1} alt="" />
-        <h1 className='text-myfont font-bold text-gray-300'>Hi, I'm Sudip Magar</h1>
-        <p className='text-3xl text-gray-300'>I am a <span className='text-colo1'> {text}</span> <Cursor/></p>
-        <Link to='form' spy={true} smooth={true} offset={50} duration={500} activeClass="text-colo1" className='text-colo1 cursor-pointer  bg-gradient-to-br from-gra2 to-gra1 py-4 px-8 text-xl inline-block shadow-cussha mt-10 mb-12 hover:from-gra1 hover:to-gra2 hover:-translate-y-2 duration-300'> Contact</Link>
+    <section id="home" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+      {/* Background glow and grid */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] bg-[size:56px_56px]" />
       </div>
-    </div>
+
+      <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+        <div className="text-center lg:text-left">
+          <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1.5 text-sm font-medium text-emerald-300">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            Junior PHP Developer at Diyalo Technologies
+          </p>
+
+          <h1 className="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Hi, I&apos;m {profile.name}
+          </h1>
+          <p className="mt-4 h-9 text-xl font-semibold text-zinc-300 sm:text-2xl lg:text-3xl" aria-label={profile.roles.join(' ')}>
+            <span aria-hidden="true">
+              <span className="text-accent">{text}</span>
+              <Cursor cursorColor="#ff014f" />
+            </span>
+          </p>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg lg:mx-0">{profile.intro}</p>
+
+          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <a
+              href="#projects"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:bg-accent-soft sm:w-auto"
+            >
+              View my work <i className="fa-solid fa-arrow-right text-sm" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/5 sm:w-auto"
+            >
+              Get in touch
+            </a>
+          </div>
+
+          <div className="mt-9 flex items-center justify-center gap-3 lg:justify-start">
+            {socials.slice(0, 4).map((s) => (
+              <a
+                key={s.label}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition hover:-translate-y-0.5 hover:border-accent/50 hover:text-white"
+              >
+                <i className={s.icon} />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Portrait */}
+        <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
+          <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-accent/40 via-violet-500/20 to-transparent blur-2xl" aria-hidden="true" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-900 p-2">
+            <img
+              src={photo}
+              alt={`Portrait of ${profile.name}`}
+              className="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-[42%_center]"
+              width="797"
+              height="800"
+            />
+          </div>
+
+          <div className="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-850/90 px-4 py-3 shadow-xl backdrop-blur sm:-left-8">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent">
+              <i className="fa-solid fa-graduation-cap" />
+            </span>
+            <div className="text-left">
+              <p className="text-sm font-semibold text-white">BCA Graduate</p>
+              <p className="text-xs text-zinc-400">Class of 2026</p>
+            </div>
+          </div>
+
+          <div className="absolute -top-4 -right-2 flex items-center gap-2 rounded-2xl border border-white/10 bg-ink-850/90 px-4 py-3 shadow-xl backdrop-blur sm:-right-6">
+            <i className="fa-brands fa-laravel text-lg text-[#ff2d20]" />
+            <p className="text-sm font-semibold text-white">TALL Stack</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Tech strip */}
+      <div className="container-page relative mt-20 md:mt-24">
+        <p className="mb-5 text-center text-xs font-semibold tracking-[0.25em] text-zinc-500 uppercase">Technologies I work with</p>
+        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-base font-semibold text-zinc-500 sm:text-lg">
+          {techStack.map((t) => (
+            <li key={t} className="transition-colors hover:text-zinc-200">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )
 }
 
