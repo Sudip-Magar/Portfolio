@@ -1,85 +1,119 @@
-import React from 'react'
-import contact from '../assets/Img/contact.png'
+import { useState } from 'react'
+import SectionHeading from '../Component/SectionHeading'
+import { profile, socials } from '../data'
+
+const inputClass =
+  'w-full rounded-xl border border-white/10 bg-ink-950 px-4 py-3 text-white placeholder:text-zinc-600 transition outline-none focus:border-accent/60 focus:ring-4 focus:ring-accent/10'
 
 function Contact() {
-    return (
-        <div id='Contact' className='bg-bg1 border-t border-black text-gray-300 px-5 '>
-            <div className="py-16">
-                <p className='text-center uppercase text-colo1'>Contact</p>
-                <h2 className='text-center text-myfont font-semibold'>Contact Me</h2>
-                <div className='flex flex-col lg:flex-row gap-10 '>
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-                    <div className='w-full lg:w-w30 shadow-cussha bg-gradient-to-br from-gra2 to-gra1 p-6 rounded-lg group'>
-                        <div className='overflow-hidden rounded-lg'><img src={contact} className='rounded-lg group-hover:scale-110 duration-300 ' alt="" /></div>
-                        <h3 className='text-3xl font-semibold my-5'>Sudip Magar</h3>
-                        <p className='mb-5'>I am available for freelance work. Connect with me via and call in to my account.</p>
-                        <p>Phone: <span>+977 9823205972</span></p>
-                        <p className='mb-5'>Phone: <span>+977 9761834027</span></p>
-                        <p>Email: <span>sudeepmagar730@gmail.com</span></p>
+  // There's no backend, so open the visitor's email app with the message filled in.
+  const onSubmit = (e) => {
+    e.preventDefault()
+    const subject = form.subject || `Message from ${form.name}`
+    const body = `${form.message}\n\n— ${form.name} (${form.email})`
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
 
-                        <div className='mt-6'>
-                            <h3 className='uppercase text-base'>find me</h3>
-                            <div className='grid grid-cols-3 my-4 mx-8 lg:mx-0'>
-                                <a href='https://www.facebook.com/sp.sudeepmagar' target='_blank' className=' shadow-cussha rounded-md w-16 h-16 flex justify-center items-center bg-gradient-to-b my-4 from-gra2 to-gra1 hover:from-gra1 hover:to-gra2 duration-300 hover:-translate-y-2'>
-                                    <i className="text-2xl fa-brands fa-facebook"></i>
-                                </a>
-                                <a href='https://github.com/Sudip-Magar' target='_blank' className=' shadow-cussha rounded-md w-16 h-16 flex justify-center items-center bg-gradient-to-br my-4 from-gra2 to-gra1 hover:from-gra1 hover:to-gra2 duration-300 hover:-translate-y-2'>
-                                    <i className="text-2xl fa-brands fa-github"></i>
-                                </a>
-                                <a href='https://www.linkedin.com/in/sudip-magar-406772239/' target='_blank' className=' shadow-cussha rounded-md w-16 h-16 flex justify-center items-center bg-gradient-to-br my-4 from-gra2 to-gra1 hover:from-gra1 hover:to-gra2 duration-300 hover:-translate-y-2'>
-                                    <i className="text-2xl fa-brands fa-linkedin"></i>
-                                </a>
-                                <a href='https://www.tiktok.com/@uchiha_sasuke834?_t=8puN14T2u4l&_r=1' target='_blank' className=' shadow-cussha rounded-md w-16 h-16 flex justify-center items-center bg-gradient-to-br my-4 from-gra2 to-gra1 hover:from-gra1 hover:to-gra2 duration-300 hover:-translate-y-2'>
-                                    <i className="text-2xl fa-brands fa-tiktok"></i>
-                                </a>
-                                <a href='https://www.instagram.com/sudeep_magar834/?hl=en' target='_blank' className=' shadow-cussha rounded-md w-16 h-16 flex justify-center items-center bg-gradient-to-br my-4 from-gra2 to-gra1 hover:from-gra1 hover:to-gra2 duration-300 hover:-translate-y-2'>
-                                    <i className="text-2xl fa-brands fa-instagram"></i>
-                                </a>
-                                <a href='https://x.com/SudipMagar730' target='_blank' className=' shadow-cussha rounded-md w-16 h-16 flex justify-center items-center bg-gradient-to-br my-4 from-gra2 to-gra1 hover:from-gra1 hover:to-gra2 duration-300 hover:-translate-y-2'>
-                                    <i className="text-2xl fa-brands fa-twitter"></i>
-                                </a>
+  return (
+    <section id="contact" className="border-t border-white/[0.06] py-20 md:py-28">
+      <div className="container-page">
+        <SectionHeading eyebrow="Contact" title="Let's work together" description="Have a project in mind or an idea to discuss? I'd love to hear about it." />
 
-                            </div>
-                        </div>
-                    </div>
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.6fr]">
+          <aside className="card flex flex-col p-7 sm:p-8">
+            <h3 className="text-2xl font-bold text-white">{profile.name}</h3>
+            <p className="mt-3 leading-relaxed text-zinc-400">
+              I&apos;m open to freelance projects and new opportunities. Reach out by email or phone — I usually reply within a day.
+            </p>
 
-                    <div className="w-full lg:w-w67 shadow-cussha bg-gradient-to-br from-gra2 to-gra1 p-6 rounded-lg">
-                        <form action="" id='form'>
-                            <div className='flex flex-col lg:flex-row gap-5'>
-                                <div className='w-full lg:w-1/2'>
-                                    <label htmlFor="Name" className='mb-4 block text-sm'>YOUR NAME</label>
-                                    <input type="text" name="name" className='w-full bg-bg2 shadow-lg outline-none p-3 rounded-lg' id="Name" />
-                                </div>
-                                <div className='w-full lg:w-1/2'>
-                                    <label htmlFor="numb" className='mb-4 block text-sm'>YOUR NUMBER</label>
-                                    <input type="number" name="phone" className='w-full bg-bg2 shadow-lg outline-none p-3 rounded-lg' id="numb" />
-                                </div>
-                            </div>
-
-                            <div className='mt-10'>
-                                <label htmlFor="EMAIL" className='mb-4 block text-sm'>EMAIL</label>
-                                <input type="email" name="phone" className='w-full bg-bg2 shadow-lg outline-none p-3 rounded-lg' id="EMAIL" />
-                            </div>
-
-                            <div className='mt-10'>
-                                <label htmlFor="subj" className='mb-4 block text-sm'>SUBJECT</label>
-                                <input type="email" name="phone" className='w-full bg-bg2 shadow-lg outline-none p-3 rounded-lg' id="subj" />
-                            </div>
-
-                            <div className='mt-10'>
-                                <label htmlFor="subj" className='mb-4 block text-sm'>YOUR MESSAGE</label>
-                                <textarea name="" id="" cols="20" rows="8" className='w-full bg-bg2 shadow-lg outline-none p-3 rounded-lg'></textarea>
-                            </div>
-                            <div className='mt-10'>
-                               <button className='shadow-cussha bg-gradient-to-br from-gra2 to-gra1 w-full py-3 hover:-translate-y-2 duration-300 hover:text-colo1'>SEND MESSAGE</button>
-                            </div>
-                        </form>
-                    </div>
+            <ul className="mt-8 space-y-5">
+              <li className="flex items-start gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <i className="fa-solid fa-envelope" />
+                </span>
+                <div>
+                  <p className="text-sm text-zinc-500">Email</p>
+                  <a href={`mailto:${profile.email}`} className="font-medium break-all text-white hover:text-accent">
+                    {profile.email}
+                  </a>
                 </div>
-            </div>
+              </li>
+              <li className="flex items-start gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <i className="fa-solid fa-phone" />
+                </span>
+                <div>
+                  <p className="text-sm text-zinc-500">Phone</p>
+                  {profile.phones.map((p) => (
+                    <a key={p} href={`tel:${p.replace(/\s/g, '')}`} className="block font-medium text-white hover:text-accent">
+                      {p}
+                    </a>
+                  ))}
+                </div>
+              </li>
+              <li className="flex items-start gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <i className="fa-solid fa-location-dot" />
+                </span>
+                <div>
+                  <p className="text-sm text-zinc-500">Location</p>
+                  <p className="font-medium text-white">{profile.location}</p>
+                </div>
+              </li>
+            </ul>
 
+            <div className="mt-auto pt-8">
+              <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">Find me on</p>
+              <div className="flex flex-wrap gap-2.5">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-zinc-400 transition hover:-translate-y-0.5 hover:border-accent/50 hover:text-white"
+                  >
+                    <i className={s.icon} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </aside>
+
+          <form onSubmit={onSubmit} className="card p-7 sm:p-8">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className="mb-2 block text-sm font-medium text-zinc-300">Your name</label>
+                <input id="name" name="name" type="text" required autoComplete="name" placeholder="John Doe" value={form.name} onChange={update} className={inputClass} />
+              </div>
+              <div>
+                <label htmlFor="email" className="mb-2 block text-sm font-medium text-zinc-300">Your email</label>
+                <input id="email" name="email" type="email" required autoComplete="email" placeholder="john@example.com" value={form.email} onChange={update} className={inputClass} />
+              </div>
+            </div>
+            <div className="mt-5">
+              <label htmlFor="subject" className="mb-2 block text-sm font-medium text-zinc-300">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Project inquiry" value={form.subject} onChange={update} className={inputClass} />
+            </div>
+            <div className="mt-5">
+              <label htmlFor="message" className="mb-2 block text-sm font-medium text-zinc-300">Message</label>
+              <textarea id="message" name="message" rows="7" required placeholder="Tell me about your project…" value={form.message} onChange={update} className={`${inputClass} resize-y`} />
+            </div>
+            <button
+              type="submit"
+              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-accent/20 transition hover:-translate-y-0.5 hover:bg-accent-soft sm:w-auto"
+            >
+              Send message <i className="fa-solid fa-paper-plane text-sm" />
+            </button>
+          </form>
         </div>
-    )
+      </div>
+    </section>
+  )
 }
 
 export default Contact

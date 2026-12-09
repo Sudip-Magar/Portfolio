@@ -1,29 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import Header from './Component/Header'
+import Navbar from './Component/Navbar'
+import Footer from './Component/Footer'
 import Home from './Pages/Home'
-import Feature from './Pages/Feature'
+import Services from './Pages/Services'
+import Skills from './Pages/Skills'
 import Resume from './Pages/Resume'
 import Project from './Pages/Project'
 import Contact from './Pages/Contact'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className='flex lg:gap-5 bg-bg1'>
-      <div className='xl:w-1/5 z-50'>
-        <Header />
-      </div>
-      <div className='xl:w-4/5 z-0'>
+    <>
+      <Navbar />
+      <main>
         <Home />
-        <Feature/>
-        <Resume/>
-        <Project/>
-        <Contact/>
-      </div>
-    </div>
+        <Services />
+        <Skills />
+        <Resume />
+        <Project />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
 
