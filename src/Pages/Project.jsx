@@ -10,8 +10,8 @@ function Project() {
         <SectionHeading eyebrow="Portfolio" title="Selected projects" description="A few websites I've designed and built. Visit them and let me know what you think." />
 
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
-          {projects.map((item) => (
-            <article key={item.title} className="card group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-white/15">
+          {projects.map((item, i) => (
+            <article key={item.title} data-reveal style={{ '--delay': `${(i % 2) * 150}ms` }} className="card group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-white/15">
               <a href={item.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
                 <img
                   src={item.img}
@@ -40,7 +40,7 @@ function Project() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div data-reveal className="mt-12 text-center">
           <a
             href={github.url}
             target="_blank"

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<!--
+  Source for public/Sudip-Magar-Resume.pdf (the file the website's "Download CV" buttons serve).
+  After editing, regenerate the PDF from the project folder with:
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=public/Sudip-Magar-Resume.pdf resume/resume.html
+-->
+<head>
+  <meta charset="UTF-8" />
+  <title>Sudip Magar — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --accent: #d6004a; --ink: #14161b; --muted: #555b66; --line: #e3e5ea; }
+    html, body { background: #fff; }
+    body {
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      color: var(--ink);
+      font-size: 9.4pt;
+      line-height: 1.4;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page { width: 210mm; padding: 10mm 15mm 6mm; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 4.5mm; border-bottom: 2px solid var(--ink); }
+    h1 { font-size: 25pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+    .role { margin-top: 1.5mm; font-size: 11.5pt; font-weight: 600; color: var(--accent); }
+    .contact { list-style: none; text-align: right; font-size: 8.8pt; color: var(--muted); line-height: 1.6; }
+    .contact a { color: inherit; text-decoration: none; }
+    .contact b { color: var(--ink); font-weight: 600; }
+
+    section { margin-top: 3.8mm; }
+    h2 {
+      font-size: 9pt; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); padding-bottom: 1.5mm; margin-bottom: 2.6mm; border-bottom: 1px solid var(--line);
+    }
+    p.summary { color: #2b2f37; }
+
+    .skills { display: grid; grid-template-columns: 27mm 1fr; row-gap: 1.3mm; }
+    .skills dt { font-weight: 700; }
+    .skills dd { color: #2b2f37; }
+
+    .item { margin-bottom: 2.8mm; break-inside: avoid; }
+    .item:last-child { margin-bottom: 0; }
+    .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+    .item-title { font-weight: 700; font-size: 10.2pt; }
+    .item-title span { font-weight: 500; color: var(--muted); }
+    .date { flex-shrink: 0; font-size: 8.8pt; font-weight: 600; color: var(--muted); }
+    ul.points { margin: 1.2mm 0 0 4.2mm; color: #2b2f37; }
+    ul.points li { padding-left: 0.6mm; margin-bottom: 0.5mm; }
+    ul.points li::marker { color: var(--accent); }
+    .note { margin-top: 0.8mm; color: #2b2f37; }
+
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 7mm; }
+    .projects .item { margin: 0; }
+    .projects a { font-size: 8.4pt; color: var(--accent); text-decoration: none; }
+
+    .two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8mm; }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Sudip Magar</h1>
+        <p class="role">Junior PHP (Laravel) Developer</p>
+      </div>
+      <ul class="contact">
+        <li><a href="mailto:sudeepmagar730@gmail.com"><b>sudeepmagar730@gmail.com</b></a></li>
+        <li>+977 9823205972 · Nepal</li>
+        <li><a href="https://github.com/Sudip-Magar">github.com/Sudip-Magar</a></li>
+        <li><a href="https://www.linkedin.com/in/sudip-magar-406772239/">linkedin.com/in/sudip-magar-406772239</a></li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">
+        Junior PHP Developer at Diyalo Technologies building web applications with Laravel, Livewire and Alpine.js.
+        BCA graduate (2026) with a strong front-end background in JavaScript, React and Tailwind CSS, and hands-on
+        experience taking features from database design to responsive, user-friendly interfaces. Customer-support
+        experience gives me a practical focus on what users actually need.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <dl class="skills">
+        <dt>Back-End</dt>
+        <dd>PHP, Laravel, Livewire, Eloquent ORM, MySQL</dd>
+        <dt>Front-End</dt>
+        <dd>HTML5, CSS3, JavaScript, React.js, Alpine.js, Tailwind CSS, Bootstrap, jQuery</dd>
+        <dt>Tools</dt>
+        <dd>Git &amp; GitHub, Composer, Vite, Figma, Photoshop, Canva, Illustrator</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Work Experience</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Junior PHP Developer <span>· Diyalo Technologies Pvt. Ltd.</span></p>
+          <p class="date">Nov 2025 – Present</p>
+        </div>
+        <ul class="points">
+          <li>Build and maintain web applications with PHP and Laravel, from database design to finished features.</li>
+          <li>Develop reactive interfaces with Livewire and Alpine.js, styled with Tailwind CSS.</li>
+          <li>Fix bugs, improve existing code and collaborate with the team using Git-based workflows.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">PHP (Laravel) Developer Intern <span>· Diyalo Technologies Pvt. Ltd.</span></p>
+          <p class="date">Aug 2025 – Nov 2025</p>
+        </div>
+        <ul class="points">
+          <li>Worked on real Laravel projects with senior developers: routing, controllers, Eloquent models, Blade views and MySQL.</li>
+          <li>Offered a full-time Junior PHP Developer role at the end of the internship.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Customer Support Intern <span>· Nexus Incorporation Pvt. Ltd.</span></p>
+          <p class="date">Apr 2025 – Aug 2025</p>
+        </div>
+        <ul class="points">
+          <li>Resolved customer questions and issues with clear, timely communication.</li>
+          <li>Learned how users experience software day to day, which now shapes how I build interfaces.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="item">
+          <p class="item-title">Code Lab <span>· Interactive coding course</span></p>
+          <p class="note">115 hands-on lessons across HTML, CSS, JavaScript, React, Next.js, PHP and Laravel, with an in-browser editor, live preview and automatic checks.</p>
+          <a href="https://sudeeplearningapp.netlify.app/">sudeeplearningapp.netlify.app</a>
+        </div>
+        <div class="item">
+          <p class="item-title">Helping Hand Foundation <span>· Non-profit website</span></p>
+          <p class="note">Responsive site presenting the organisation's mission, success stories and ways to volunteer or donate.</p>
+          <a href="https://helping-hand-foundation.netlify.app/">helping-hand-foundation.netlify.app</a>
+        </div>
+        <div class="item">
+          <p class="item-title">Far &amp; Away <span>· Travel website</span></p>
+          <p class="note">Travel and tourism site with destination guides, travel tips and itineraries.</p>
+          <a href="https://far-and-away.netlify.app/">far-and-away.netlify.app</a>
+        </div>
+        <div class="item">
+          <p class="item-title">StoryShelf <span>· Online bookstore</span></p>
+          <p class="note">Bookstore front-end with genre browsing, easy navigation and reading recommendations.</p>
+          <a href="https://celebrated-cascaron-42454b.netlify.app/">celebrated-cascaron-42454b.netlify.app</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section>
+        <h2>Education</h2>
+        <div class="item">
+          <div class="item-head">
+            <p class="item-title">Bachelor in Computer Application (BCA)</p>
+            <p class="date">2021 – 2026</p>
+          </div>
+          <p class="note">Milton International College · Tribhuvan University</p>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <p class="item-title">+2 in Computer Science</p>
+            <p class="date">2019 – 2021</p>
+          </div>
+          <p class="note">Texas International College · GPA 3.25</p>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <p class="item-title">Secondary Education (SEE)</p>
+            <p class="date">2019</p>
+          </div>
+          <p class="note">World Youth International School · GPA 3.60</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Training</h2>
+        <div class="item">
+          <div class="item-head">
+            <p class="item-title">Web Designing</p>
+            <p class="date">3 months</p>
+          </div>
+          <p class="note">Broadway Infosys — design principles and responsive web design.</p>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <p class="item-title">TALL Stack Development</p>
+            <p class="date">Self-directed</p>
+          </div>
+          <p class="note">Tailwind CSS, Alpine.js, Laravel and Livewire.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+
+</html>

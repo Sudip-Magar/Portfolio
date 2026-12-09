@@ -22,6 +22,8 @@
 
   body {
     @apply bg-ink-950 font-sans text-zinc-300 antialiased;
+    /* Stop side-sliding reveal animations from causing a horizontal scrollbar. */
+    overflow-x: clip;
   }
 
   ::selection {
@@ -38,7 +40,34 @@
     cursor: pointer;
   }
 
+  /*
+    Scroll reveal: elements with data-reveal stay hidden until App.jsx marks
+    them .is-visible as they scroll into view. It uses keyframe animations (not
+    transitions) so it never clashes with the hover effects on cards.
+    data-reveal="" | "left" | "right" | "zoom"; stagger with style="--delay: 100ms".
+  */
+  [data-reveal]:not(.is-visible) {
+    opacity: 0;
+  }
+  [data-reveal].is-visible {
+    animation: reveal-up 0.8s cubic-bezier(0.2, 0.65, 0.3, 1) var(--delay, 0ms) both;
+  }
+  [data-reveal='left'].is-visible {
+    animation-name: reveal-left;
+  }
+  [data-reveal='right'].is-visible {
+    animation-name: reveal-right;
+  }
+  [data-reveal='zoom'].is-visible {
+    animation-name: reveal-zoom;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal].is-visible {
+      opacity: 1 !important;
+      animation: none !important;
+    }
     html {
       scroll-behavior: auto;
     }
@@ -48,6 +77,47 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

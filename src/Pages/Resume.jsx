@@ -1,18 +1,18 @@
 import SectionHeading from '../Component/SectionHeading'
-import { experience, education, training } from '../data'
+import { profile, experience, education, training } from '../data'
 
 function Timeline({ title, icon, items }) {
   return (
     <div>
-      <h3 className="mb-8 flex items-center gap-3 text-xl font-bold text-white">
+      <h3 data-reveal className="mb-8 flex items-center gap-3 text-xl font-bold text-white">
         <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
           <i className={icon} />
         </span>
         {title}
       </h3>
       <ol className="relative space-y-6 border-l border-white/10 pl-6 sm:pl-8">
-        {items.map((item) => (
-          <li key={item.title} className="relative">
+        {items.map((item, i) => (
+          <li key={item.title} data-reveal style={{ '--delay': `${i * 100}ms` }} className="relative">
             <span
               aria-hidden="true"
               className="absolute top-7 -left-[1.95rem] h-3.5 w-3.5 rounded-full border-2 border-accent bg-ink-950 sm:-left-[2.45rem]"
@@ -48,6 +48,23 @@ function Resume() {
     <section id="resume" className="border-t border-white/[0.06] py-20 md:py-28">
       <div className="container-page">
         <SectionHeading eyebrow="Resume" title="Experience & education" description="Where I've worked, where I studied, and what I've been learning along the way." />
+        <div data-reveal style={{ '--delay': '100ms' }} className="-mt-4 mb-14 flex flex-col items-center justify-center gap-3 sm:flex-row md:-mt-8 md:mb-16">
+          <a
+            href={profile.resume}
+            download
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-white shadow-lg shadow-accent/20 transition hover:-translate-y-0.5 hover:bg-accent-soft"
+          >
+            <i className="fa-solid fa-download text-sm" /> Download CV (PDF)
+          </a>
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-semibold text-white transition hover:border-white/30 hover:bg-white/5"
+          >
+            <i className="fa-regular fa-eye text-sm" /> View online
+          </a>
+        </div>
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-10">
           <div className="space-y-14">
             <Timeline title="Work Experience" icon="fa-solid fa-briefcase" items={experience} />

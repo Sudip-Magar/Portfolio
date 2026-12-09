@@ -11,8 +11,8 @@ function Skills() {
           description="The languages, frameworks and tools I use to bring ideas to life."
         />
         <div className="grid gap-5 lg:grid-cols-3">
-          {skillGroups.map((group) => (
-            <div key={group.title} className="card p-7">
+          {skillGroups.map((group, i) => (
+            <div key={group.title} data-reveal style={{ '--delay': `${i * 120}ms` }} className="card p-7">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.06] text-accent">
                   <i className={group.icon} />
