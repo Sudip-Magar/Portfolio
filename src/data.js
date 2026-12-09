@@ -12,6 +12,8 @@ export const profile = {
   email: 'sudeepmagar730@gmail.com',
   phones: ['+977 9823205972', '+977 9761834027'],
   location: 'Nepal',
+  // PDF in the public folder; its source is resume/resume.html.
+  resume: '/Sudip-Magar-Resume.pdf',
 }
 
 export const socials = [

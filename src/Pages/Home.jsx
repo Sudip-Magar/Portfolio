@@ -15,7 +15,7 @@ function Home() {
 
       <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
         <div className="text-center lg:text-left">
-          <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1.5 text-sm font-medium text-emerald-300">
+          <p data-reveal className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1.5 text-sm font-medium text-emerald-300">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -23,18 +23,18 @@ function Home() {
             Junior PHP Developer at Diyalo Technologies
           </p>
 
-          <h1 className="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 data-reveal style={{ '--delay': '100ms' }} className="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Hi, I&apos;m {profile.name}
           </h1>
-          <p className="mt-4 h-9 text-xl font-semibold text-zinc-300 sm:text-2xl lg:text-3xl" aria-label={profile.roles.join(' ')}>
+          <p data-reveal style={{ '--delay': '200ms' }} className="mt-4 h-9 text-xl font-semibold text-zinc-300 sm:text-2xl lg:text-3xl" aria-label={profile.roles.join(' ')}>
             <span aria-hidden="true">
               <span className="text-accent">{text}</span>
               <Cursor cursorColor="#ff014f" />
             </span>
           </p>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg lg:mx-0">{profile.intro}</p>
+          <p data-reveal style={{ '--delay': '300ms' }} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg lg:mx-0">{profile.intro}</p>
 
-          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <div data-reveal style={{ '--delay': '400ms' }} className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <a
               href="#projects"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:bg-accent-soft sm:w-auto"
@@ -42,14 +42,15 @@ function Home() {
               View my work <i className="fa-solid fa-arrow-right text-sm" />
             </a>
             <a
-              href="#contact"
+              href={profile.resume}
+              download
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/5 sm:w-auto"
             >
-              Get in touch
+              <i className="fa-solid fa-download text-sm" /> Download CV
             </a>
           </div>
 
-          <div className="mt-9 flex items-center justify-center gap-3 lg:justify-start">
+          <div data-reveal style={{ '--delay': '500ms' }} className="mt-9 flex items-center justify-center gap-3 lg:justify-start">
             {socials.slice(0, 4).map((s) => (
               <a
                 key={s.label}
@@ -66,7 +67,7 @@ function Home() {
         </div>
 
         {/* Portrait */}
-        <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
+        <div data-reveal="zoom" style={{ '--delay': '250ms' }} className="relative mx-auto w-full max-w-sm lg:max-w-md">
           <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-accent/40 via-violet-500/20 to-transparent blur-2xl" aria-hidden="true" />
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-900 p-2">
             <img
@@ -96,7 +97,7 @@ function Home() {
       </div>
 
       {/* Tech strip */}
-      <div className="container-page relative mt-20 md:mt-24">
+      <div data-reveal className="container-page relative mt-20 md:mt-24">
         <p className="mb-5 text-center text-xs font-semibold tracking-[0.25em] text-zinc-500 uppercase">Technologies I work with</p>
         <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-base font-semibold text-zinc-500 sm:text-lg">
           {techStack.map((t) => (

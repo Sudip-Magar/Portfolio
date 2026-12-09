@@ -23,7 +23,7 @@ function Contact() {
         <SectionHeading eyebrow="Contact" title="Let's work together" description="Have a project in mind or an idea to discuss? I'd love to hear about it." />
 
         <div className="grid gap-6 lg:grid-cols-[1fr_1.6fr]">
-          <aside className="card flex flex-col p-7 sm:p-8">
+          <aside data-reveal="left" className="card flex flex-col p-7 sm:p-8">
             <h3 className="text-2xl font-bold text-white">{profile.name}</h3>
             <p className="mt-3 leading-relaxed text-zinc-400">
               I&apos;m open to freelance projects and new opportunities. Reach out by email or phone — I usually reply within a day.
@@ -84,7 +84,7 @@ function Contact() {
             </div>
           </aside>
 
-          <form onSubmit={onSubmit} className="card p-7 sm:p-8">
+          <form data-reveal="right" style={{ '--delay': '120ms' }} onSubmit={onSubmit} className="card p-7 sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="mb-2 block text-sm font-medium text-zinc-300">Your name</label>
