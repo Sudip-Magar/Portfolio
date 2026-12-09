@@ -2,6 +2,7 @@
 import helping from './assets/Img/helping.webp'
 import travel from './assets/Img/travel.webp'
 import bookstore from './assets/Img/bookstore.webp'
+import codelab from './assets/Img/codelab.webp'
 
 export const profile = {
   name: 'Sudip Magar',
@@ -154,6 +155,14 @@ export const training = [
 ]
 
 export const projects = [
+  {
+    title: 'Code Lab',
+    img: codelab,
+    url: 'https://sudeeplearningapp.netlify.app/',
+    category: 'E-learning',
+    description:
+      'An interactive coding school I built while learning: 115 hands-on lessons across HTML, CSS, JavaScript, jQuery, Bootstrap, React, Next.js, PHP and Laravel, with an in-browser editor, live preview, console and automatic checks.',
+  },
   {
     title: 'Helping Hand Foundation',
     img: helping,
