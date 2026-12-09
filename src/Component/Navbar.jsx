@@ -64,7 +64,7 @@ function Navbar() {
       }`}
     >
       <nav className="container-page flex h-16 items-center justify-between md:h-20" aria-label="Main">
-        <a href="#home" className="text-xl font-extrabold tracking-tight text-white" onClick={() => setOpen(false)}>
+        <a href="/" className="text-xl font-extrabold tracking-tight text-white" onClick={() => setOpen(false)}>
           Sudip<span className="text-accent">.</span>
         </a>
 
