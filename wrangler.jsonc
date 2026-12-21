@@ -1,0 +1,11 @@
+// Cloudflare deploy settings: `npx wrangler deploy` uploads the built site in ./dist
+// as static files (no server code). Build first with `npm run build`.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get a real 404 instead of the home page (better for SEO).
+    "not_found_handling": "404-page"
+  }
+}
