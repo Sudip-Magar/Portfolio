@@ -1,0 +1,3 @@
+# Cloudflare: let browsers cache the hashed JS/CSS/image files for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
