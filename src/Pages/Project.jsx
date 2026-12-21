@@ -15,7 +15,7 @@ function Project() {
               <a href={item.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
                 <img
                   src={item.img}
-                  alt=""
+                  alt={`Screenshot of the ${item.title} website`}
                   loading="lazy"
                   width="1600"
                   height="800"

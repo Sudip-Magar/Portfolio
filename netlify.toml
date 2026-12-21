@@ -1,0 +1,10 @@
+# Netlify build settings (these override the ones in the Netlify dashboard).
+[build]
+  command = "npm run build"   # includes pre-rendering the page to static HTML
+  publish = "dist"
+
+# Let browsers cache the hashed JS/CSS/image files for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
